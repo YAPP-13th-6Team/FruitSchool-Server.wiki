@@ -6,26 +6,34 @@
 1. 도감
     - 도감 카테고리 목록 조회
     - 도감 카테고리에 대한 리스트 조회
-    - 도감 상세정보 
+    - 도감 상세정보 및 리뷰 목록 조회
     - 도감 검색
 
+    - 리뷰 등록
+    - 리뷰 삭제 
+    - 리뷰 수정
+
 2. 커뮤니티
-    - 게시글 상세정보
+    - 게시글 리스트 조회
+    - 게시글 상세 조회 및 댓글 조회
+
     - 게시글 등록 
     - 게시글 수정 
     - 게시글 삭제
+
+3. 댓글 
     - 댓글 등록 
     - 댓글 수정 
     - 댓글 삭제 
 
-3. 마이페이지
-    - 프로필 
-    - 작성글 확인 (커뮤니티_posts) 
-    - 북마크(도감_books) 
-    - 좋아요한 글 (커뮤니티_posts) 
+4. 마이페이지
+    - 프로필 조회
+    - 작성글 조회 (커뮤니티_posts) 
+    - 북마크 조회 (도감_books) 
+    - 좋아요한 글 조회(커뮤니티_posts) 
 
   
-4. 푸시 알람
+5. 푸시 알람
 
 ---
 
@@ -160,15 +168,14 @@ ex.
 #### HTTP Method
 GET 
 
-#### Request Parameter
-정렬 기준,. .. 
 
 #### Request Sample
-GET (서버 ip)/posts
+GET (서버 ip)/posts 
 
 #### Response
 > Type: JSON <br>
 > Seccess Status Code: 200
+
 json 객체
 
 #### Response Sample
@@ -177,11 +184,11 @@ json 객체
 --- 
 
 ### 2-2. 게시글 상세 조회
-게시글 상세보기.
+게시글 **상세 내용**과 **게시글과 관련된 댓글** 반환
 ex. 
 
 #### Sub URI
-/posts/:id
+/posts/:p_id
 
 #### HTTP Method
 GET 
@@ -189,7 +196,7 @@ GET
 #### Request Parameter
 | name | type | 비고 |
 |:---:|:---:|:---:|
-| id | int  |  |
+| p_id | int  | 게시글 id |
 
 #### Request Sample
 GET (서버 ip)/posts/5a54c286e8a71d136fb5378e
@@ -208,17 +215,16 @@ GET (서버 ip)/posts/5a54c286e8a71d136fb5378e
 ex. 
 
 #### Sub URI
-/posts/
+/posts
 
 #### HTTP Method
 POST 
 
 #### Request Sample
-POST (서버 ip)/posts
 
-JSON
 <pre>
 <code>
+POST (서버 ip)/posts
 {
  
 }
@@ -239,7 +245,7 @@ JSON
 ex. 
 
 #### Sub URI
-/posts/:id
+/posts/:p_id
 
 #### HTTP Method
 PUT
@@ -250,15 +256,15 @@ PUT
 | id | int  | 수정할 posts 고유 id |
 
 #### Request Sample
-PUT (서버 ip)/posts/5a54c286e8a71d136fb5378e
-
 <pre>
 <code>
+PUT (서버 ip)/posts/5a54c286e8a71d136fb5378e
 {
 
 }
 </code>
 </pre>
+
 #### Response
 > Type: JSON <br>
 > Seccess Status Code: 200
@@ -273,7 +279,7 @@ PUT (서버 ip)/posts/5a54c286e8a71d136fb5378e
 ex. 
 
 #### Sub URI
-/posts/:id
+/posts/:p_id
 
 #### HTTP Method
 DELETE
