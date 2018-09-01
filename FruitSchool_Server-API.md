@@ -4,8 +4,10 @@
  ### index
 
 1. 도감
-    - 도감 목록
+    - 도감 카테고리 목록 조회
+    - 도감 카테고리에 대한 리스트 조회
     - 도감 상세정보 
+    - 도감 검색
 
 2. 커뮤니티
     - 게시글 상세정보
@@ -92,6 +94,33 @@ GET
 
 #### Request Sample
 GET (서버 ip)/books/:id
+
+#### Response
+> Type: JSON  <br>
+> Seccess Status Code: 200
+json 객체
+
+#### Response Sample
+
+--- 
+
+### 1-4. 도감 검색
+도감 검색
+
+
+#### Sub URI
+/books/search?q=망고
+
+#### HTTP Method
+GET 
+
+#### Request Parameter
+| name | type | 비고 |
+|:---:|:---:|:---:|
+| q | text | 검색 |
+
+#### Request Sample
+GET (서버 ip)/books/search?q=망고
 
 #### Response
 > Type: JSON  <br>
