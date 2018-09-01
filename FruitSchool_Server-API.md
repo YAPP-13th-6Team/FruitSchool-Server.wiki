@@ -307,10 +307,28 @@ DEELETE (서버 ip)/posts/5a54c286e8a71d136fb5378e
 
 | 기능 | HTTP 메소드 | HTTP URL | 
 |:---:|:---:|:---:|
-| 프로필 조회  | GET  | (서버ip)/my |
+| 프로필 조회  | GET  | (서버ip)/my/:u_id{ ... } |
 | 프로필 수정 | PUT | (서버ip)/my/:u_id { ... } |
 | 작성글 조회 | GET  | (서버ip)/my/post/:u_id |
 | 북마크 조회 | GET | (서버ip)/my/book/:u_id |
 | 좋아요한 글 조회 | GET | (서버ip)/my/like/:u_id |
+
+
+### 4-1. 프로필 조회
+프로필 조회
+
+#### Sub URI
+/my
+
+#### HTTP Method
+GET 
+
+#### Request Sample
+DEELETE (서버 ip)/my
+#### Response
+> Type: JSON <br>
+> Seccess Status Code: 200
+
+#### Response Sample
 
 
